@@ -17,6 +17,7 @@
       --warm: #ffd694;
       --gemini: #9bb1ff;
       --gpt: #74dfc4;
+      --claude: #ffad82;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
@@ -125,27 +126,28 @@
     }
     .team-row {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
       flex-shrink: 0;
     }
     .mate {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
     .mate-name {
-      font-size: clamp(0.78rem, 3vw, 0.88rem);
+      font-size: clamp(0.72rem, 2.7vw, 0.84rem);
       font-weight: 700;
     }
     .mate-gemini { color: var(--gemini); }
     .mate-gpt { color: var(--gpt); }
+    .mate-claude { color: var(--claude); }
     .mate-task {
-      font-size: clamp(0.74rem, 2.8vw, 0.84rem);
+      font-size: clamp(0.68rem, 2.5vw, 0.78rem);
       color: var(--muted);
     }
   </style>
@@ -164,7 +166,7 @@
     </section>
 
     <section class="office-frame">
-      <img src="pikteri-office-team.png" alt="피크테리 팀 사무실" />
+      <img src="pikteri-office-team-v2.png" alt="피크테리 팀 사무실" />
     </section>
 
     <section class="card">
@@ -175,11 +177,15 @@
     <section class="team-row">
       <div class="mate">
         <div class="mate-name mate-gemini">✦ Gemini</div>
-        <div class="mate-task">자료 리서치 중</div>
+        <div class="mate-task">자료 리서치</div>
       </div>
       <div class="mate">
         <div class="mate-name mate-gpt">◎ ChatGPT</div>
-        <div class="mate-task">아이디어 정리 중</div>
+        <div class="mate-task">아이디어 정리</div>
+      </div>
+      <div class="mate">
+        <div class="mate-name mate-claude">✳ Claude</div>
+        <div class="mate-task">2층 문서 작업</div>
       </div>
     </section>
   </main>
