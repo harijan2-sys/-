@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>피크테리 사무실</title>
+  <style>
+    :root {
+      --bg: #121110;
+      --panel: rgba(28, 25, 22, 0.78);
+      --border: rgba(255, 224, 178, 0.14);
+      --text: #f5efe6;
+      --muted: #b3a89a;
+      --accent: #7ec850;
+      --warm: #ffcf87;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 50% 35%, #241f1a 0%, var(--bg) 72%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+    }
+    .stage {
+      width: 100%;
+      max-width: 1120px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      body { overflow-y: auto; padding: 16px; }
+      .stage { grid-template-columns: 1fr; gap: 18px; }
+    }
+    .office-wrap {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #1b1815;
+      border: 1px solid var(--border);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55), 0 0 60px rgba(255, 200, 120, 0.08);
+    }
+    .office-wrap img {
+      display: block;
+      width: 100%;
+      height: auto;
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012); }
+    }
+    .hud {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 22px 24px;
+    }
+    .clock-time {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .clock-date {
+      margin-top: 6px;
+      font-size: 0.98rem;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(126, 200, 80, 0.12);
+      border: 1px solid rgba(126, 200, 80, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .status-msg {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .status-meta {
+      margin-top: 10px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .weather-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .weather-temp {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--warm);
+    }
+    .weather-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <main class="stage">
+    <section class="office-wrap">
+      <img src="pikteri-office.png" alt="피크테리 사무실" />
+    </section>
+    <section class="hud">
+      <div class="card">
+        <div class="clock-time" id="clock">--:--</div>
+        <div class="clock-date" id="date">불러오는 중...</div>
+      </div>
+      <div class="card">
+        <div class="status-pill"><span class="dot"></span><span id="status-label">연결 중</span></div>
+        <div class="status-msg" id="status-msg">사무실 상태를 불러오고 있어요.</div>
+        <div class="status-meta" id="status-meta"></div>
+      </div>
+      <div class="card weather-row">
+        <div>
+          <div style="font-size:0.85rem;color:var(--muted);margin-bottom:4px;">서울 강서 날씨</div>
+          <div class="weather-temp" id="weather-temp">--°</div>
+        </div>
+        <div class="weather-desc" id="weather-desc">불러오는 중...</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('ko-KR', {
+        timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false
+      });
+      const dateStr = now.toLocaleDateString('ko-KR', {
+        timeZone: 'Asia/Seoul', year: 'numeric', month: 'long', day: 'numeric', weekday: 'long'
+      });
+      document.getElementById('clock').textContent = timeStr;
+      document.getElementById('date').textContent = dateStr;
+    }
+
+    async function updateStatus() {
+      try {
+        const res = await fetch('status.json?t=' + Date.now(), { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        document.getElementById('status-label').textContent = data.label || '대기 중';
+        document.getElementById('status-msg').textContent = data.message || '';
+        if (data.updatedAt) {
+          const d = new Date(data.updatedAt);
+          document.getElementById('status-meta').textContent =
+            '업데이트 ' + d.toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit' });
+        }
+      } catch (e) {}
+    }
+
+    const weatherMap = {
+      0: '맑음', 1: '대체로 맑음', 2: '구름 조금', 3: '흐림',
+      45: '안개', 48: '안개', 51: '이슬비', 53: '이슬비', 55: '이슬비',
+      61: '약한 비', 63: '비', 65: '강한 비', 71: '눈', 73: '눈', 75: '많은 눈',
+      80: '소나기', 95: '뇌우'
+    };
+
+    async function updateWeather() {
+      try {
+        const url = 'https://api.open-meteo.com/v1/forecast?latitude=37.5444&longitude=126.8481&current=temperature_2m,weather_code&timezone=Asia%2FSeoul';
+        const res = await fetch(url);
+        if (!res.ok) return;
+        const data = await res.json();
+        const t = Math.round(data.current.temperature_2m);
+        const code = data.current.weather_code;
+        document.getElementById('weather-temp').textContent = t + '°C';
+        document.getElementById('weather-desc').textContent = weatherMap[code] || '날씨 정보';
+      } catch (e) {}
+    }
+
+    updateClock();
+    updateStatus();
+    updateWeather();
+    setInterval(updateClock, 1000);
+    setInterval(updateStatus, 60000);
+    setInterval(updateWeather, 600000);
+  </script>
+</body>
+</html>
