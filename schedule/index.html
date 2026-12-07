@@ -255,6 +255,16 @@
     font-size: 11.5px; color: var(--muted); line-height: 1.45; letter-spacing: -.1px;
   }
   .ev .bd small b { display: inline; font-size: inherit; font-weight: 800; color: var(--ink); opacity: .82; }
+  .tag {
+    display: inline-block;
+    margin-right: 5px;
+    vertical-align: 1px;
+    font-size: 10px; font-weight: 800; letter-spacing: -.1px;
+    padding: 1px 6px; border-radius: 6px;
+    color: var(--teal-ink);
+    background: var(--teal-soft);
+  }
+  @media (prefers-color-scheme: dark) { .tag { color: var(--teal); } }
 
   /* tee-off rows */
   .ev.tee {
@@ -319,7 +329,7 @@
     <div class="hero-row">
       <div class="hero-titles">
         <h1>12월 호짬 &amp; 호치민<br />골프 일정</h1>
-        <p class="dates"><b>2026.12.08(화) ~ 12.14(월)</b> · 6박 7일</p>
+        <p class="dates"><b>2026.12.08(화) ~ 12.14(월)</b> · 6박 7일 · 8인</p>
       </div>
       <div class="dday">
         <b id="ddayNum">D-1</b>
@@ -349,7 +359,7 @@
         <div class="date"><b>12/8</b><span>화</span></div>
         <div class="day-titles">
           <h3>선발대 입국 (4인)</h3>
-          <p>1일차 · 호치민</p>
+          <p>1일차 · 호치민 · KE471</p>
         </div>
         <span class="pill move">입국</span>
       </div>
@@ -357,7 +367,7 @@
         <li class="ev">
           <span class="tm">12:50</span>
           <div class="bd">
-            <b>호치민 떤선녓 공항 도착</b>
+            <b><span class="tag">선발대</span>호치민 떤선녓 공항 도착</b>
             <small>KE471 · <b>VIP 패스트트랙</b></small>
           </div>
         </li>
@@ -376,8 +386,8 @@
       <div class="day-head">
         <div class="date"><b>12/9</b><span>수</span></div>
         <div class="day-titles">
-          <h3>호짬 이동 &amp; 후발대 합류</h3>
-          <p>2일차 · 리무진 15:30 · 야간 입국 3인</p>
+          <h3>호짬 이동 &amp; 야간 합류</h3>
+          <p>2일차 · 본대 리무진 15:30 · 야간 도착 3인</p>
         </div>
         <span class="pill move">이동</span>
       </div>
@@ -385,7 +395,7 @@
         <li class="ev">
           <span class="tm">15:30</span>
           <div class="bd">
-            <b>힐튼 사이공 출발 → 호짬 이동</b>
+            <b><span class="tag">본대</span>힐튼 사이공 출발 → 호짬 이동</b>
             <small>D-car 리무진 · <b>5인</b></small>
           </div>
         </li>
@@ -399,14 +409,14 @@
         <li class="ev">
           <span class="tm">20:05</span>
           <div class="bd">
-            <b>인천공항 출발</b>
+            <b><span class="tag">야간 합류</span>인천공항 출발</b>
             <small>대한항공 KE479 · <b>3인</b></small>
           </div>
         </li>
         <li class="ev">
           <span class="tm">23:50</span>
           <div class="bd">
-            <b>호치민 떤선녓 공항 도착</b>
+            <b><span class="tag">야간 합류</span>호치민 떤선녓 공항 도착</b>
             <small><b>VIP 패스트트랙</b> → 야간 호짬 이동 및 체크인</small>
           </div>
         </li>
@@ -501,13 +511,6 @@
           <span class="tm word">중·석식</span>
           <div class="bd"><b>리조트 내 휴식 및 식사</b></div>
         </li>
-        <li class="ev">
-          <span class="tm word">저녁</span>
-          <div class="bd">
-            <b>1인 공항 이동</b>
-            <small>차종·시간 <b>확정 예정</b></small>
-          </div>
-        </li>
       </ul>
     </article>
 
@@ -583,7 +586,8 @@
   </div>
 
   <p class="foot">
-    <b>2026.12.07 기준</b> 확정된 일정을 정리한 일정표입니다.<br />
+    <b>2026.12.07 기준</b> 일행 공유용 일정표입니다.<br />
+    일정이 바뀌면 이 페이지에서 바로 업데이트됩니다.<br />
     홈 화면에 추가하면 앱처럼 전체 화면으로 열립니다.
   </p>
 </main>
