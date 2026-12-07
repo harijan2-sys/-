@@ -409,6 +409,12 @@
   .foot b { font-weight: 700; color: var(--ink); opacity: .7; }
 
   /* ---------------- wide ---------------- */
+  @media (max-width: 400px) {
+    .tabbtn { font-size: 11.5px; padding: 9px 2px; letter-spacing: -.4px; }
+    .hero h1 { font-size: 24px; }
+    .chk { padding: 12px 12px; gap: 9px; }
+    .kv > div { grid-template-columns: 56px 1fr; }
+  }
   @media (min-width: 740px) {
     body { font-size: 15.5px; }
     .wrap { max-width: 1040px; padding: 0 22px; }
@@ -463,7 +469,7 @@
     <div class="tabbar" role="tablist" aria-label="여행 보드 탭">
       <button class="tabbtn" role="tab" id="tab-check" aria-controls="panel-check" aria-selected="true" data-tab="check">체크리스트</button>
       <button class="tabbtn" role="tab" id="tab-plan" aria-controls="panel-plan" aria-selected="false" data-tab="plan">일정표</button>
-      <button class="tabbtn" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" data-tab="info">숙소·이동·골프</button>
+      <button class="tabbtn" role="tab" id="tab-info" aria-controls="panel-info" aria-selected="false" data-tab="info">숙소·이동</button>
       <button class="tabbtn" role="tab" id="tab-memo" aria-controls="panel-memo" aria-selected="false" data-tab="memo">메모</button>
     </div>
   </div>
@@ -618,7 +624,7 @@
           </li>
           <li>
             <span class="tm">19:00경</span>
-            <div class="bd"><b>호짬 도착 · 체크인</b><small>익소라 4인 · 인터컨티넨탈 4인</small></div>
+            <div class="bd"><b>호짬 도착 · 체크인</b><small>익소라 4인 · 인터컨티넨탈 4인 배정 <em>· 야간 도착 3인은 23:50 합류</em></small></div>
           </li>
           <li>
             <span class="tm">23:50</span>
